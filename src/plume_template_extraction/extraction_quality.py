@@ -111,8 +111,18 @@ def _tail_threshold(residual: np.ndarray, influenced: np.ndarray,
     stats = [tail_rise_statistic(residual[k:k + tail_len], smooth_window)
              for a, b in zip(starts, stops) for k in range(a, b - tail_len + 1, tail_len)]
     if len(stats) < MIN_TAIL_WINDOWS:
-        raise ValueError(f"Only {len(stats)} vehicle-free windows available "
-                         f"for tail threshold calibration")
+        # AI-Assisted: <Opus 5.5> ; (Improved Error Message)
+        free = ~influenced & np.isfinite(residual)
+        all_starts, all_stops = contiguous_runs(free, 1)
+        longest = int((all_stops - all_starts).max()) if all_starts.size else 0
+        raise ValueError(
+            f"Only {len(stats)} vehicle-free windows available for tail threshold calibration, "
+            f"{MIN_TAIL_WINDOWS} needed. A window is a stretch of {tail_len} samples (window_after_peak) "
+            f"outside the influence of every pass with a finite signal and background (long stretches below "
+            f"min_physical_value have no background): "
+            f"{free.mean():.0%} of the samples are vehicle-free and valid, the longest such stretch has "
+            f"{longest} samples. Causes: dense traffic, invalid data (sensor off or dropouts) or a short segment. "
+            f"Set tail_rise_abs or tail_rise_ratio to skip the calibration, or shorten window_after_peak.")
     return float(np.percentile(stats, percentile))
 
 

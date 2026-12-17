@@ -3,7 +3,8 @@
 Some of these Bugs got caught during an AI-Code Review most of them are small and had no effect on the code when
 used with non-synthetical measurement data. B9 was caught during a visual inspection of the "timeline" of a fully
 fitted measurement day. Even the B9 fix barely changes anything on the results it was mainly in effect when truncating
-the measurement data and is like the other Fixes here mostly cosmetic.
+the measurement data and is like the other Fixes here mostly cosmetic. B10 also came up during testing, the error message
+improved here was a bit unclear.
 ## BUG-Fixes
 - B1: NULL_DATA check of the window around the pollutant peak was computed but never applied;
   a sensor dropout could enter the pollutant template. Changes results of affected passes.
@@ -18,3 +19,4 @@ the measurement data and is like the other Fixes here mostly cosmetic.
   with an inverted search band.
 - B9: Triggers before the first data sample were all placed on sample 0 and fitted there;
   they now get their true (negative) sample index. Changes results of affected passes.
+- B10: "Only N vehicle-free windows" error now states the reason and the remedies. (Improved Error Message)
