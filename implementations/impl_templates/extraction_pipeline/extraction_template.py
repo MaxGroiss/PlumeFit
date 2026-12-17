@@ -132,6 +132,5 @@ if __name__ == "__main__":
         cr.to_csv(path=export_path / f"{ch}.csv", normalized=False)
 
     if PRINT_OVERVIEW:
-        # If a cryptic error occurs while running this file, try to comment out the next line, their may be
-        # some utf8 console bugs that I can't reproduce on my machine.
+        # If an error occurs while running this file try commenting out the print line.
         print_extraction_overview(batch, combined, PAIRS, AREA_WEIGHTING)

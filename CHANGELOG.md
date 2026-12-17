@@ -1,6 +1,6 @@
 
-# Version 1.0 to 1.0.1
-Some of these Bugs got caught during an AI-Code Review most of them are small and had no effect on the code when
+# Version v1.0 to v1.0.1
+Some of these Bugs got caught during an AI-Code Review most of them are small and had no effect on the results when
 used with non-synthetical measurement data. B9 was caught during a visual inspection of the "timeline" of a fully
 fitted measurement day. Even the B9 fix barely changes anything on the results it was mainly in effect when truncating
 the measurement data and is like the other Fixes here mostly cosmetic. B10 also came up during testing, the error message

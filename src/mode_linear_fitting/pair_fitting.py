@@ -54,12 +54,11 @@ def peak_windows_from_extraction(extraction_dir: Path, quantiles: tuple[float, f
         windows[cr.channel] = PeakWindow.from_extraction(cr, quantiles)
     return windows
 
-
+# AI-Assisted: <Opus 5.5> ; (A Bug caught during a visual inspection of the fitted data, the delay rule
+# was derived using AI-Assistance)
 def trigger_samples(register: MeasurementRegister) -> np.ndarray:
     """Sample index of every light barrier trigger: the first sample at or after the trigger.
 
-    # AI-Assisted: <Opus 5.5> ; (A Bug caught during a visual inspection of the fitted data, the delay rule
-    was derived using AI-Assistance)
     Triggers before the first sample get negative indices, counted back with dt, so their expected peak lies outside
     the signal unless the delay brings it inside.
     """
