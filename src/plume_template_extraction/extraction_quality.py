@@ -340,8 +340,10 @@ def assess_pollutant_peak_centered(windows: np.ndarray, backgrounds: np.ndarray,
     # of the signal -> Peak-Position
     # The smoothed signal is only used to find the peaks, it does not replace the original data
     smooth = np.full_like(windows, np.nan)
-    smooth[valid] = savgol_filter(windows[valid], window_length=smooth_window,
-                                  polyorder=qa_config.smooth_polyorder, axis=1)
+    # Guards against fully null data windows
+    if valid.any():
+        smooth[valid] = savgol_filter(windows[valid], window_length=smooth_window,
+                                    polyorder=qa_config.smooth_polyorder, axis=1)
 
     # The pollutant search band needs to be relativ to the co2 peak center
     band_lo = center - band_before
