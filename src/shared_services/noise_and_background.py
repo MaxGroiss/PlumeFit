@@ -135,7 +135,8 @@ def influence_mask(n: int, positions: np.ndarray, before: int, after: int) -> np
 
     mask = np.zeros(n, dtype=bool)
     for p in positions:
-        mask[max(0, p - before):min(n, p + after)] = True
+        # Allows the mask to properly handle negative indices
+        mask[max(0, p - before):max(0, min(n, p + after))] = True
     return mask
 
 
@@ -164,7 +165,9 @@ def estimate_noise(residual: np.ndarray, influenced: np.ndarray) -> tuple[float,
     """
     free = residual[~influenced & np.isfinite(residual)]
     if free.size == 0:
-        raise ValueError("No vehicle-free samples available for noise estimation")
+        raise ValueError("No vehicle-free samples available for noise estimation: every sample is either "
+                         "influenced by a vehicle pass or not finite. The background is NaN where the signal "
+                         "stays below min_physical_value, check that value for this channel.")
     med = float(np.median(free))
     sigma = float(MAD_TO_SIGMA * np.median(np.abs(free - med)))
     return med, sigma

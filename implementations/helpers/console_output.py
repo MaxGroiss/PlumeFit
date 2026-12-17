@@ -48,7 +48,7 @@ def print_extraction_overview(batch: BatchResult, combined: dict[str, CombinedRe
         print(qa_shares(batch))
         print("\nTemplate tail at the window end -> window_after_peak / min_gap")
         print(template_tail_summary(combined, area_weighting=area_weighting))
-        print("\nPeak positions in s (CO₂ vs. light barrier, pollutant vs. CO₂ peak) "
+        print("\nPeak positions in s (CO2 vs. light barrier, pollutant vs. CO2 peak) "
               "-> peak_search_after / band_before/after_co2_peak")
         print(peak_delay_summary(combined, pairs))
 

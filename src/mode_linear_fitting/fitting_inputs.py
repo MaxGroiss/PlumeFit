@@ -152,8 +152,18 @@ class PeakWindow:
     reference: str
     dt: float
     n: int
+
+    # AI-Assisted: <Opus 5.5> ; (Guard against swapped search band quantiles)
+    def __post_init__(self):
+        if self.lo > self.hi:
+            raise ValueError(f"PeakWindow: lo ({self.lo}) must not be above hi ({self.hi})")
+
     @classmethod
     def from_extraction(cls, cr: CombinedResult, quantiles: tuple[float, float] = (5.0, 95.0)) -> PeakWindow:
+        # AI-Assisted: <Opus 5.5> ; (Guard against swapped / not valid search band quantiles)
+        if not 0.0 <= quantiles[0] < quantiles[1] <= 100.0:
+            raise ValueError(f"{cr.channel}: peak window quantiles must satisfy 0 <= lower < upper <= 100, "
+                             f"got {tuple(quantiles)}")
         trigger = cr.trigger_delays is not None
         d = np.asarray(cr.trigger_delays if trigger else cr.pollutant_offsets, dtype=float)
         d = d[np.isfinite(d)]

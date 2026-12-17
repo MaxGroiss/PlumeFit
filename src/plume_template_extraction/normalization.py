@@ -96,6 +96,9 @@ def pooled_mean_shape(normalized_matrix: np.ndarray, areas: np.ndarray, dt: floa
         Template shape with unit area. The weighted mean already has unit area, the
         final renormalization only absorbs rounding errors.
     """
+    # If for some reason no pass was extracted templating would crash with a hard to identify zero division error
+    if areas.size == 0:
+        raise ValueError("No plumes: a mean shape (template) needs at least one valid plume")
     mean = np.average(normalized_matrix, axis=0, weights=areas)
     return mean / (np.sum(mean) * dt)
 
@@ -117,7 +120,7 @@ def pooled_mean_se(normalized_matrix: np.ndarray, areas: np.ndarray, dt: float,
         Bootstrapping vs other methods", Atmos. Environ. 29 (1995).
         doi:10.1016/1352-2310(94)00210-C
     """
-    #AI-Assisted: <Opus 5> ; (Review Pooled Mean implementation and refine waring print to proper warning message)
+    # AI-Assisted: <Opus 5> ; (Review Pooled Mean implementation and refine waring print to proper warning message)
     n = areas.size
     if n <= 1:
         warnings.warn(f" Pooled mean standard error calculation on {n} passes. Expected at least n > 1")
@@ -137,6 +140,9 @@ def pooled_mean_se(normalized_matrix: np.ndarray, areas: np.ndarray, dt: float,
 
 
 def pooled_median(normalized_matrix: np.ndarray, dt: float) -> np.ndarray:
+    # If for some reason no pass was extracted templating would crash with a hard to identify zero division error
+    if normalized_matrix.shape[0] == 0:
+        raise ValueError("No plumes: a median shape (template) needs at least one valid plume")
     med = np.nanmedian(normalized_matrix, axis=0)
     return med / (np.nansum(med)*dt)
 

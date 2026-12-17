@@ -64,6 +64,10 @@ def find_isolated_passes(vehicle_pass_times: np.ndarray, min_gap: np.timedelta64
         Indices into vehicle_pass_times of the isolated passes.
     """
 
+    # Guard against segments without any vehicle passes
+    if len(vehicle_pass_times) == 0:
+        return np.array([], dtype=int)
+
     # Returns the time difference between consecutive passes
     diffs = np.diff(vehicle_pass_times)
 
@@ -361,6 +365,9 @@ def extract_plumes(register: MeasurementRegister,
         poll_null[poll_in_bounds] = null_data_mask(
             poll_peak_windows, config.pollutant_qa.min_physical_value,
             as_samples(config.pollutant_qa.min_physical_run, dt))
+        # Null Check only calculated for in bound pollutants -> Needs to be checked First
+        poll_statuses[(poll_statuses == PlumeStatus.VALID) & ~poll_in_bounds] = PlumeStatus.WINDOW_EDGE
+        poll_statuses[(poll_statuses == PlumeStatus.VALID) & poll_null] = PlumeStatus.NULL_DATA
         # For a pollutant plume to be finally valid it has to have a valid co2 plume, be in bounds (poll_in_bounds)
         # and counted as valid in find_pollutant_peak -> poll_loc_status
         poll_valid = co2_valid & (poll_statuses == PlumeStatus.VALID) & poll_in_bounds

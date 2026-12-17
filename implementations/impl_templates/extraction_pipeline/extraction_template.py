@@ -132,4 +132,5 @@ if __name__ == "__main__":
         cr.to_csv(path=export_path / f"{ch}.csv", normalized=False)
 
     if PRINT_OVERVIEW:
+        # If an error occurs while running this file try commenting out the print line.
         print_extraction_overview(batch, combined, PAIRS, AREA_WEIGHTING)
