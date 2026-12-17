@@ -56,8 +56,20 @@ def peak_windows_from_extraction(extraction_dir: Path, quantiles: tuple[float, f
 
 
 def trigger_samples(register: MeasurementRegister) -> np.ndarray:
-    """Sample index of every light barrier trigger."""
-    return np.searchsorted(register.timestamps, register.vehicle_pass_times)
+    """Sample index of every light barrier trigger: the first sample at or after the trigger.
+
+    # AI-Assisted: <Opus 5.5> ; (A Bug caught during a visual inspection of the fitted data, the delay rule
+    was derived using AI-Assistance)
+    Triggers before the first sample get negative indices, counted back with dt, so their expected peak lies outside
+    the signal unless the delay brings it inside.
+    """
+    idx = np.searchsorted(register.timestamps, register.vehicle_pass_times)
+    before = idx == 0
+    if before.any():
+        offset = (register.vehicle_pass_times[before] - register.timestamps[0]) / np.timedelta64(1, "s") / register.dt
+        # np.ceil is an array rounding operator: np.array([-1.7, -0.2, 0.0, 1.2, 2.0]) -> array([-1., -0.,  0.,  2.,  2.])
+        idx[before] = np.ceil(offset).astype(idx.dtype)
+    return idx
 
 
 # AI-Assisted: <Opus 5.5> ; (Check if window parameters came from the same extraction where the fit will be performed on)

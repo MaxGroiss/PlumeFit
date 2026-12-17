@@ -135,7 +135,8 @@ def influence_mask(n: int, positions: np.ndarray, before: int, after: int) -> np
 
     mask = np.zeros(n, dtype=bool)
     for p in positions:
-        mask[max(0, p - before):min(n, p + after)] = True
+        # Allows the mask to properly handle negative indices
+        mask[max(0, p - before):max(0, min(n, p + after))] = True
     return mask
 
 

@@ -165,9 +165,9 @@ class ChannelDayResult:
     def to_dataframe(self) -> pd.DataFrame:
         """One row per pass: source_day, pass_index, channel and the PassFit fields (shift in s, flags joined by ';')."""
 
-        rows = [{"source_day": self.source_day, "pass_index": p.pass_index, "channel":self.channel,
+        rows = [{"source_day": self.source_day, "pass_index": p.pass_index, "channel": self.channel,
                  **{c: getattr(p, c) for c in _PASS_COLUMNS}, "shift_s": p.shift * self.dt} for p in self.passes]
-        df = pd.DataFrame(rows)
+        df = pd.DataFrame(rows, columns=["source_day", "pass_index", "channel", *_PASS_COLUMNS, "shift_s"])
         df["qa_flags"] = df["qa_flags"].map(";".join)
         return df
 
