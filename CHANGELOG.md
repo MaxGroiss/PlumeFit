@@ -7,3 +7,5 @@
   NULL_DATA check.
 - B3: Segment without light barrier triggers crashed with IndexError.
 - B4: Noise estimation error now names min_physical_value as a possible cause. (When too much data is set to Null)
+- B5: Pollutant window leaving the segment kept the status VALID (qa_counts only). Fixed with B1.
+- B6: Template of zero plumes raises a clear ValueError instead of ZeroDivisionError / all-NaN.
