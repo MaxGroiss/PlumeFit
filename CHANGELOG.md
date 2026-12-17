@@ -20,3 +20,5 @@ improved here was a bit unclear.
 - B9: Triggers before the first data sample were all placed on sample 0 and fitted there;
   they now get their true (negative) sample index. Changes results of affected passes.
 - B10: "Only N vehicle-free windows" error now states the reason and the remedies. (Improved Error Message)
+-  B11: extraction_template.py crashed in print_extraction_overview on consoles without UTF-8
+  (UnicodeEncodeError for "CO₂").
