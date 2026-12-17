@@ -64,6 +64,10 @@ def find_isolated_passes(vehicle_pass_times: np.ndarray, min_gap: np.timedelta64
         Indices into vehicle_pass_times of the isolated passes.
     """
 
+    # Guard against segments without any vehicle passes
+    if len(vehicle_pass_times) == 0:
+        return np.array([], dtype=int)
+
     # Returns the time difference between consecutive passes
     diffs = np.diff(vehicle_pass_times)
 

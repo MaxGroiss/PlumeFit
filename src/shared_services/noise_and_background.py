@@ -164,7 +164,9 @@ def estimate_noise(residual: np.ndarray, influenced: np.ndarray) -> tuple[float,
     """
     free = residual[~influenced & np.isfinite(residual)]
     if free.size == 0:
-        raise ValueError("No vehicle-free samples available for noise estimation")
+        raise ValueError("No vehicle-free samples available for noise estimation: every sample is either "
+                         "influenced by a vehicle pass or not finite. The background is NaN where the signal "
+                         "stays below min_physical_value, check that value for this channel.")
     med = float(np.median(free))
     sigma = float(MAD_TO_SIGMA * np.median(np.abs(free - med)))
     return med, sigma

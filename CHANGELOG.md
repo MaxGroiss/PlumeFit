@@ -5,3 +5,5 @@
   a sensor dropout could enter the pollutant template. Changes results of affected passes.
 - B2: Extraction crashed with "Internal LAPACK errors" (from the savgol smoothing) when no pollutant window passed the
   NULL_DATA check.
+- B3: Segment without light barrier triggers crashed with IndexError.
+- B4: Noise estimation error now names min_physical_value as a possible cause. (When too much data is set to Null)
